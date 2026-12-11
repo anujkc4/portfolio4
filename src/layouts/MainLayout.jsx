@@ -14,8 +14,8 @@ function MainLayout() {
   ];
   return (
     <div className="flex min-h-screen">
-      <aside className="w-64 bg-gray-900 text-white p-6">
-        <nav>
+      <aside className=" w-15 bg-black text-white p-6 vertical-line">
+        <nav className="flex flex-wrap">
           {navItems.map((navItem) => (
             <NavLink
               key={navItem.name}
@@ -32,7 +32,7 @@ function MainLayout() {
         </nav>
       </aside>
 
-      <main className="flex-1 p-8">
+      <main className="bg-[#080D20] flex-1">
         <Outlet />
       </main>
     </div>

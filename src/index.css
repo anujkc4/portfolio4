@@ -1,1 +1,20 @@
 @import "tailwindcss";
+* {
+  margin: 0;
+  padding: 0;
+}
+.vertical-line {
+  position: relative;
+}
+
+.vertical-line ::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, #00d2ff, #3a7bd5, #00d2ff);
+
+  box-shadow: 0 0 12px rgba(0, 210, 255, 0.55);
+}
