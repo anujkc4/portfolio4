@@ -7,7 +7,7 @@
   position: relative;
 }
 
-.vertical-line ::after {
+.vertical-line::after {
   content: "";
   position: absolute;
   right: 0;
