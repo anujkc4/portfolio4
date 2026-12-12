@@ -12,11 +12,11 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
-        path: "About",
+        path: "about",
         element: <About />,
       },
       {
-        path: "Project",
+        path: "project",
         element: <Project />,
       },
       {

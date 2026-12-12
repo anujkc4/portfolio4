@@ -27,7 +27,7 @@ function MainLayout() {
       icon: FolderKanban,
     },
     {
-      name: "resume",
+      name: "Resume",
       icon: Download,
       download: true,
     },
@@ -44,7 +44,7 @@ function MainLayout() {
           {navItems.map((navItem) => {
             const Icon = navItem.icon;
 
-            if (navItem.name === "resume") {
+            if (navItem.name === "Resume") {
               return (
                 <a key={navItem.name} href="./resume.pdf" download>
                   <Icon size={22} className="color-white" />
