@@ -1,13 +1,6 @@
 import React from "react";
 import { Outlet, NavLink } from "react-router-dom";
-import {
-  Home,
-  User,
-  FolderKanban,
-  Download,
-  ContactRound,
-  Moon,
-} from "lucide-react";
+import { Home, User, FolderKanban, Download, Mail, Moon } from "lucide-react";
 
 function MainLayout() {
   const navItems = [
@@ -34,20 +27,25 @@ function MainLayout() {
     {
       name: "ContactMe",
       path: "/contactme",
-      icon: ContactRound,
+      icon: Mail,
     },
   ];
   return (
     <div className="flex min-h-screen">
-      <aside className="flex justify-center items-center w-15 bg-black text-white p-6 vertical-line">
-        <nav className="flex flex-col gap-4">
+      <aside className="flex flex-col justify-center items-center w-15 bg-black text-white p-6 vertical-line">
+        <nav className="flex flex-col gap-5 justify-center items-center">
           {navItems.map((navItem) => {
             const Icon = navItem.icon;
 
             if (navItem.name === "Resume") {
               return (
-                <a key={navItem.name} href="./resume.pdf" download>
-                  <Icon size={22} className="color-white" />
+                <a
+                  key={navItem.name}
+                  href="./resume.pdf"
+                  download
+                  className="hover:text-[#06C8F3]"
+                >
+                  <Icon size={22} />
                 </a>
               );
             }
@@ -56,17 +54,21 @@ function MainLayout() {
                 key={navItem.name}
                 to={navItem.path}
                 className={({ isActive }) =>
-                  isActive
-                    ? "text-blue-400 font-bold"
-                    : "text-gray-300 hover:text-white"
+                  `transition-colors duration-200 ${
+                    isActive
+                      ? "text-[#3A7BD5]"
+                      : "text-gray-300 hover:text-[#06C8F3]"
+                  }`
                 }
               >
-                <Icon size={22} className="color-white" />
+                <Icon size={22} />
               </NavLink>
             );
           })}
         </nav>
-        <Moon strokeWidth={1.5} />
+        <button className="absolute bottom-6 active:scale-90 transition-transform duration-150 cursor-pointer hover:text-[#06C8F3]">
+          <Moon strokeWidth={1.5} />
+        </button>
       </aside>
 
       <main className="bg-[#080D20] flex-1">
