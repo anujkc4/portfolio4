@@ -1,6 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import { Outlet, NavLink } from "react-router-dom";
-import { Home, User, FolderKanban, Download, Mail, Moon } from "lucide-react";
+import {
+  Home,
+  User,
+  FolderKanban,
+  Download,
+  Mail,
+  Moon,
+  Sun,
+} from "lucide-react";
 
 function MainLayout() {
   const navItems = [
@@ -30,6 +38,15 @@ function MainLayout() {
       icon: Mail,
     },
   ];
+
+  const [mode, setMode] = useState("dark");
+  const switchmode = () => {
+    if (mode === "dark") {
+      setMode("light");
+    } else {
+      setMode("dark");
+    }
+  };
   return (
     <div className="flex min-h-screen">
       <aside className="flex flex-col justify-center items-center w-15 bg-black text-white p-6 vertical-line">
@@ -66,8 +83,15 @@ function MainLayout() {
             );
           })}
         </nav>
-        <button className="absolute bottom-6 active:scale-90 transition-transform duration-150 cursor-pointer hover:text-[#06C8F3]">
-          <Moon strokeWidth={1.5} />
+        <button
+          className="absolute bottom-6 active:scale-90 transition-transform duration-200 cursor-pointer hover:text-[#06C8F3]"
+          onClick={switchmode}
+        >
+          {mode === "dark" ? (
+            <Moon strokeWidth={1.5} />
+          ) : (
+            <Sun strokeWidth={1.5} />
+          )}
         </button>
       </aside>
 
