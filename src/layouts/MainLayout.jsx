@@ -45,7 +45,13 @@ function MainLayout() {
   const dispatch = useDispatch();
   return (
     <div className="flex min-h-screen">
-      <aside className="flex flex-col justify-center items-center w-15 bg-black text-white p-6 vertical-line">
+      <aside
+        className={`flex flex-col justify-center items-center w-15 p-6 vertical-line ${
+          mode === "dark"
+            ? "bg-[#080D20] text-white"
+            : "bg-[#e5d4d4] text-black"
+        }`}
+      >
         <nav className="flex flex-col gap-5 justify-center items-center">
           {navItems.map((navItem) => {
             const Icon = navItem.icon;
