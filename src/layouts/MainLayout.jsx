@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import { Outlet, NavLink } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { toggleTheme } from "../redux/themeSlice";
 import {
   Home,
   User,
@@ -39,14 +41,8 @@ function MainLayout() {
     },
   ];
 
-  const [mode, setMode] = useState("dark");
-  const switchmode = () => {
-    if (mode === "dark") {
-      setMode("light");
-    } else {
-      setMode("dark");
-    }
-  };
+  const mode = useSelector((state) => state.theme.mode);
+  const dispatch = useDispatch();
   return (
     <div className="flex min-h-screen">
       <aside className="flex flex-col justify-center items-center w-15 bg-black text-white p-6 vertical-line">
@@ -85,7 +81,7 @@ function MainLayout() {
         </nav>
         <button
           className="absolute bottom-6 active:scale-90 transition-transform duration-200 cursor-pointer hover:text-[#06C8F3]"
-          onClick={switchmode}
+          onClick={() => dispatch(toggleTheme())}
         >
           {mode === "dark" ? (
             <Moon strokeWidth={1.5} />
@@ -95,7 +91,11 @@ function MainLayout() {
         </button>
       </aside>
 
-      <main className="bg-[#080D20] flex-1">
+      <main
+        className={`flex-1 transition-colors duration-300 ${
+          mode === "dark" ? "bg-[#080D20] text-white" : "bg-white text-black"
+        }`}
+      >
         <Outlet />
       </main>
     </div>
