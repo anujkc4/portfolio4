@@ -48,7 +48,7 @@ function MainLayout() {
       <aside
         className={`flex flex-col justify-center items-center w-15 p-6 vertical-line ${
           mode === "dark"
-            ? "bg-[#080D20] text-white"
+            ? "bg-[#020308] text-white"
             : "bg-[#e5d4d4] text-black"
         }`}
       >
@@ -62,7 +62,7 @@ function MainLayout() {
                   key={navItem.name}
                   href="./resume.pdf"
                   download
-                  className="hover:text-[#6751f0]"
+                  className="hover:text-[#00d0ff]"
                 >
                   <Icon size={22} strokeWidth={2.2} />
                 </a>
@@ -75,10 +75,10 @@ function MainLayout() {
                 className={({ isActive }) =>
                   `transition-colors duration-200 ${
                     isActive
-                      ? "text-[#2563EB]"
+                      ? "text-[#2100f5]"
                       : mode === "dark"
-                        ? "text-white hover:text-[#6751f0]"
-                        : "text-black hover:text-[#6751f0]"
+                        ? "text-white hover:text-[#00d0ff]"
+                        : "text-black hover:text-[#00d0ff]"
                   }`
                 }
               >
@@ -88,7 +88,7 @@ function MainLayout() {
           })}
         </nav>
         <button
-          className="absolute bottom-6 active:scale-90 transition-transform duration-200 cursor-pointer hover:text-[#06C8F3]"
+          className="absolute bottom-6 active:scale-90 transition-transform duration-200 cursor-pointer hover:text-[#00d0ff]"
           onClick={() => dispatch(toggleTheme())}
         >
           {mode === "dark" ? (
