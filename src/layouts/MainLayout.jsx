@@ -52,7 +52,7 @@ function MainLayout() {
             : "bg-[#e5d4d4] text-black"
         }`}
       >
-        <nav className="flex flex-col gap-5 justify-center items-center">
+        <nav className="flex flex-col gap-7 justify-center items-center">
           {navItems.map((navItem) => {
             const Icon = navItem.icon;
 
@@ -62,9 +62,9 @@ function MainLayout() {
                   key={navItem.name}
                   href="./resume.pdf"
                   download
-                  className="hover:text-[#06C8F3]"
+                  className="hover:text-[#6751f0]"
                 >
-                  <Icon size={22} />
+                  <Icon size={22} strokeWidth={2.2} />
                 </a>
               );
             }
@@ -75,12 +75,14 @@ function MainLayout() {
                 className={({ isActive }) =>
                   `transition-colors duration-200 ${
                     isActive
-                      ? "text-[#3A7BD5]"
-                      : "text-gray-300 hover:text-[#06C8F3]"
+                      ? "text-[#2563EB]"
+                      : mode === "dark"
+                        ? "text-white hover:text-[#6751f0]"
+                        : "text-black hover:text-[#6751f0]"
                   }`
                 }
               >
-                <Icon size={22} />
+                <Icon size={22} strokeWidth={2.2} />
               </NavLink>
             );
           })}
