@@ -46,7 +46,7 @@ function MainLayout() {
   return (
     <div className="flex min-h-screen">
       <aside
-        className={`flex flex-col justify-center items-center w-15 p-6 vertical-line ${
+        className={`relative flex flex-col justify-center items-center w-15 p-6 vertical-line ${
           mode === "dark"
             ? "bg-[#020308] text-white"
             : "bg-[#e5d4d4] text-black"
@@ -62,7 +62,7 @@ function MainLayout() {
                   key={navItem.name}
                   href="./resume.pdf"
                   download
-                  className="hover:text-[#00d0ff]"
+                  className="transition-colors duration-200 hover:text-[#00d0ff]"
                 >
                   <Icon size={22} strokeWidth={2.2} />
                 </a>
@@ -75,7 +75,7 @@ function MainLayout() {
                 className={({ isActive }) =>
                   `transition-colors duration-200 ${
                     isActive
-                      ? "text-[#2100f5]"
+                      ? "text-[#2563EB]"
                       : mode === "dark"
                         ? "text-white hover:text-[#00d0ff]"
                         : "text-black hover:text-[#00d0ff]"
@@ -88,7 +88,7 @@ function MainLayout() {
           })}
         </nav>
         <button
-          className="absolute bottom-6 active:scale-90 transition-transform duration-200 cursor-pointer hover:text-[#00d0ff]"
+          className="absolute bottom-6 active:scale-90 transition-all duration-200 cursor-pointer hover:text-[#00d0ff]"
           onClick={() => dispatch(toggleTheme())}
         >
           {mode === "dark" ? (
@@ -104,7 +104,9 @@ function MainLayout() {
           mode === "dark" ? "bg-[#080D20] text-white" : "bg-white text-black"
         }`}
       >
-        <Outlet />
+        <div className="m-4">
+          <Outlet />
+        </div>
       </main>
     </div>
   );
