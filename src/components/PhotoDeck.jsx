@@ -11,14 +11,6 @@ function tiltFor(index, max) {
   return (value * 2 - 1) * max;
 }
 
-// Check whether the user dragged far enough to change the photo
-function isThrow(distance, speed, width) {
-  return (
-    Math.abs(distance) > width * 0.28 ||
-    (Math.abs(speed) > 0.55 && Math.abs(distance) > 24)
-  );
-}
-
 function CardDeckCarousel({
   photos = [],
   cardWidth = "min(72vw, 320px)",
@@ -31,15 +23,12 @@ function CardDeckCarousel({
   const total = photos.length;
 
   const [top, setTop] = useState(0);
-  const [over, setOver] = useState(null);
-
+  const topRef = useRef(0);
+  topRef.current = top;
   const rootRef = useRef(null);
   const deckRef = useRef(null);
   const busy = useRef(false);
-  const lastTouch = useRef(0);
-  const topRef = useRef(0);
-
-  topRef.current = top;
+  const [over, setOver] = useState(null);
 
   const reduceMotion = useRef(
     typeof window !== "undefined" &&
@@ -47,36 +36,28 @@ function CardDeckCarousel({
   ).current;
 
   // Move the current front card out and put it at the back
-  const throwTop = useCallback(
-    (direction, fromX = 0, fromY = 0) => {
-      const width = deckRef.current?.offsetWidth || 320;
+  const throwTop = useCallback(() => {
+    if (busy.current || total < 2) return;
 
-      if (busy.current || total < 2) return;
+    busy.current = true;
 
-      busy.current = true;
+    setOver({
+      index: topRef.current,
+      x: 60,
+      y: 0,
+      rotation: 3,
+      mode: "fly",
+    });
 
-      const index = topRef.current;
-      const side = direction >= 0 ? 1 : -1;
-
-      setOver({
-        index,
-        x: fromX + side * width * 1.25,
-        y: fromY - 40,
-        rotation: side * 16,
-        mode: "fly",
-      });
-
-      window.setTimeout(
-        () => {
-          setOver(null);
-          setTop((previous) => wrap(previous + 1, total));
-          busy.current = false;
-        },
-        reduceMotion ? 200 : 430,
-      );
-    },
-    [total, reduceMotion],
-  );
+    window.setTimeout(
+      () => {
+        setOver(null);
+        setTop((previous) => wrap(previous + 1, total));
+        busy.current = false;
+      },
+      reduceMotion ? 200 : 450,
+    );
+  }, [total, reduceMotion]);
 
   // Automatically change photos
   useEffect(() => {
@@ -93,15 +74,9 @@ function CardDeckCarousel({
     }
 
     const interval = window.setInterval(() => {
-      if (
-        !visible ||
-        document.hidden ||
-        performance.now() - lastTouch.current < autoplay
-      ) {
-        return;
-      }
+      if (!visible || document.hidden) return;
 
-      throwTop(1);
+      throwTop();
     }, autoplay);
 
     return () => {
@@ -109,73 +84,6 @@ function CardDeckCarousel({
       observer.disconnect();
     };
   }, [autoplay, total, throwTop]);
-
-  // Drag handling
-  const drag = useRef(null);
-
-  const onPointerDown = (event) => {
-    lastTouch.current = performance.now();
-
-    if (busy.current || (event.pointerType === "mouse" && event.button !== 0)) {
-      return;
-    }
-
-    event.currentTarget.setPointerCapture(event.pointerId);
-
-    drag.current = {
-      x: event.clientX,
-      y: event.clientY,
-      lastX: event.clientX,
-      lastTime: event.timeStamp,
-      velocity: 0,
-    };
-  };
-
-  const onPointerMove = (event) => {
-    const current = drag.current;
-
-    if (!current) return;
-
-    const deltaTime = Math.max(1, event.timeStamp - current.lastTime);
-
-    current.velocity =
-      0.8 * ((event.clientX - current.lastX) / deltaTime) +
-      0.2 * current.velocity;
-
-    current.lastX = event.clientX;
-    current.lastTime = event.timeStamp;
-
-    const dx = event.clientX - current.x;
-    const dy = event.clientY - current.y;
-
-    setOver({
-      index: topRef.current,
-      x: dx,
-      y: dy,
-      rotation: reduceMotion ? 0 : dx * 0.05,
-      mode: "drag",
-    });
-  };
-
-  const onPointerUp = (event) => {
-    const current = drag.current;
-
-    drag.current = null;
-    lastTouch.current = performance.now();
-
-    if (!current) return;
-
-    const dx = event.clientX - current.x;
-    const dy = event.clientY - current.y;
-
-    const width = deckRef.current?.offsetWidth || 320;
-
-    if (isThrow(dx, current.velocity, width)) {
-      throwTop(dx, dx, dy);
-    } else {
-      setOver(null);
-    }
-  };
 
   if (!total) return null;
 
@@ -229,7 +137,6 @@ function CardDeckCarousel({
               key={src + index}
               className="cd-card"
               data-top={isTop ? "1" : "0"}
-              data-drag={active?.mode === "drag" ? "1" : "0"}
               data-fly={active?.mode === "fly" ? "1" : "0"}
               style={{
                 transform,
@@ -237,10 +144,6 @@ function CardDeckCarousel({
                 opacity: active ? 1 : opacity,
                 filter: active || isTop ? "none" : `brightness(${shade})`,
               }}
-              onPointerDown={isTop ? onPointerDown : undefined}
-              onPointerMove={isTop ? onPointerMove : undefined}
-              onPointerUp={isTop ? onPointerUp : undefined}
-              onPointerCancel={isTop ? onPointerUp : undefined}
             >
               {src && (
                 <img
@@ -285,21 +188,18 @@ function CardDeckCarousel({
             0 0 8px rgba(0, 210, 255, 0.2),
             0 0 22px rgba(0, 210, 255, 0.12),
             0 18px 40px rgba(0, 0, 0, 0.35);
-          transition:
-  transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
-  opacity 0.4s ease,
-  filter 0.4s ease;
+         transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.4s ease,
+    filter 0.4s ease;
           will-change: transform;
         }
 
         .cd-card[data-top="1"] {
-          cursor: grab;
+          cursor: pointer;
         }
 
-        .cd-card[data-drag="1"] {
-          cursor: grabbing;
-          transition: none;
-        }
+       
 
         .cd-card[data-fly="1"] {
           transition:
