@@ -11,7 +11,7 @@ function tiltFor(index, max) {
   return (value * 2 - 1) * max;
 }
 
-function CardDeckCarousel({
+function PhotoDeck({
   photos = [],
   cardWidth = "min(72vw, 320px)",
   aspect = "3 / 4",
@@ -99,6 +99,8 @@ function CardDeckCarousel({
       role="region"
       aria-label="Automatic photo deck"
     >
+      {" "}
+      <div className="cd-glow-base"></div>
       <div ref={deckRef} className="cd-deck">
         {photos.map((photo, index) => {
           const src =
@@ -156,7 +158,6 @@ function CardDeckCarousel({
           );
         })}
       </div>
-
       <style>{`
         .cd-root {
           width: 100%;
@@ -180,6 +181,7 @@ function CardDeckCarousel({
         .cd-card {
           position: absolute;
           inset: 0;
+          z-index: 1;
           overflow: hidden;
           border-radius: 18px;
           border: 1px solid rgba(0, 210, 255, 0.65);
@@ -223,9 +225,42 @@ function CardDeckCarousel({
             transition: opacity 0.3s ease;
           }
         }
-      `}</style>
+
+.cd-root .cd-card:last-child {
+  border: 1px solid rgba(80, 180, 255, 0.65);
+
+  box-shadow:
+    0 0 8px rgba(0, 150, 255, 0.45),
+    0 0 18px rgba(0, 140, 255, 0.4),
+    0 0 30px rgba(0, 120, 255, 0.3),
+    0 12px 35px rgba(0, 100, 255, 0.2);
+}
+    .cd-root {
+  position: relative;
+  isolation: isolate;
+}
+
+.cd-glow-base {
+  position: absolute;
+  width: calc(min(72vw, 320px) + 12px);
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+
+  border: 1px solid rgba(80, 180, 255, 0.5);
+
+  /* Small glow on sides, maximum glow at bottom */
+box-shadow:
+  0 4px 8px rgba(50, 150, 230, 0.12),
+  0 10px 15px rgba(50, 150, 230, 0.22),
+  0 18px 28px rgba(50, 150, 230, 0.38),
+  0 26px 38px rgba(50, 150, 230, 0.30);
+
+  z-index: 0;
+  pointer-events: none;
+}
+`}</style>
     </div>
   );
 }
 
-export default CardDeckCarousel;
+export default PhotoDeck;
