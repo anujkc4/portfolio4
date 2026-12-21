@@ -44,7 +44,7 @@ function MainLayout() {
   const mode = useSelector((state) => state.theme.mode);
   const dispatch = useDispatch();
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen ">
       <aside
         className={`relative flex flex-col justify-center items-center w-15 p-6 vertical-line ${
           mode === "dark"
@@ -104,7 +104,7 @@ function MainLayout() {
           mode === "dark" ? "bg-[#080D20] text-white" : "bg-white text-black"
         }`}
       >
-        <div className="m-4">
+        <div>
           <Outlet />
         </div>
       </main>

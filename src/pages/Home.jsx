@@ -30,8 +30,10 @@ function Home() {
         mode === "dark" ? "bg-[#080D20] text-white" : "bg-white text-black"
       }`}
     >
-      <div className="min-h-screen w-full grid grid-cols-2 px-10 gap-10">
-        <Description />
+      <div className="grid min-h-screen w-full grid-cols-1 items-center gap-10 py-10 pl-10 pr-6 md:pl-16 lg:grid-cols-2 lg:pl-24 lg:pr-10">
+        <div>
+          <Description />
+        </div>
         <div className="flex justify-center items-center">
           <PhotoDeck photos={photos} autoplay={5000} className="w-full" />
         </div>
