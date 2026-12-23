@@ -6,6 +6,7 @@ import {
   faFacebook,
 } from "@fortawesome/free-brands-svg-icons";
 import TypeWriter from "./TypeWriter";
+
 import { Opacity, TimerOff } from "lucide-react";
 
 function Description() {
@@ -55,20 +56,22 @@ function Description() {
         </span>
       </h1>
 
-      <p className="text-lg max-w-md mt-1 text-gray-400 leading-relaxed ">
-        <TypeWriter words={roles} />
-        Working on <span className="font-serif"> REAl-LIFE</span> projects.
-      </p>
+      <div className="flex flex-nowrap mt-1">
+        <p className="text-lg text-gray-600 leading-relaxed ">
+          <TypeWriter words={roles} />
+          Working on <span className="font-serif"> REAl-LIFE</span> projects.
+        </p>
+      </div>
 
-      <div className="flex flex-wrap gap-5 mt-2">
+      <div className="flex flex-wrap gap-5 mt-1">
         <a
-          href="#about"
+          href="/about"
           className="px-6 py-3 rounded-lg bg-[#3A7BD5] text-white hover:bg-[#06C8F3] transition"
         >
           About me
         </a>
         <a
-          href="#projects"
+          href="/projects"
           className="px-6 py-3 rounded-lg border border-[#3A7BD5] hover:bg-[#3A7BD5] hover:text-white transition"
         >
           Projects

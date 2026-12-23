@@ -25,8 +25,8 @@ function MainLayout() {
       icon: User,
     },
     {
-      name: "Project",
-      path: "/project",
+      name: "Projects",
+      path: "/projects",
       icon: FolderKanban,
     },
     {
