@@ -30,7 +30,7 @@ function Home() {
         mode === "dark" ? "bg-[#080D20] text-white" : "bg-white text-black"
       }`}
     >
-      <div className="grid min-h-screen w-full grid-cols-1 items-center gap-10 py-10 pl-10 pr-6 md:pl-16 lg:grid-cols-2 lg:pl-24 lg:pr-10">
+      <div className="grid min-h-screen w-full grid-cols-1 items-center gap-10 py-8 pl-8 pr-5 md:pl-5 lg:grid-cols-2 lg:pl-15 lg:pr-4">
         <div>
           <Description />
         </div>

@@ -16,7 +16,7 @@ const socials = [
 function Description() {
   return (
     <div className="flex flex-col items-start">
-      <p className="text-sm tracking-widest text-red-500 mb-6">
+      <p className="text-sm tracking-widest text-red-500 ">
         Persistence & Consistency
       </p>
 

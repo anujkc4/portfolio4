@@ -46,7 +46,7 @@ function MainLayout() {
   return (
     <div className="flex min-h-screen ">
       <aside
-        className={`relative flex flex-col justify-center items-center w-15 p-6 vertical-line ${
+        className={`relative flex flex-col justify-center items-center w-16 p-6 vertical-line ${
           mode === "dark"
             ? "bg-[#020308] text-white"
             : "bg-[#e5d4d4] text-black"
