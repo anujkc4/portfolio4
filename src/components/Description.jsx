@@ -61,7 +61,11 @@ function Description() {
       <div className="flex flex-nowrap mt-1">
         <p className="text-lg text-gray-600 leading-relaxed ">
           <TypeWriter words={roles} />
-          Working on <span className="font-serif"> REAl-LIFE</span> projects.
+          Working on <span className="font-serif text-red-400">
+            {" "}
+            REAl-LIFE
+          </span>{" "}
+          projects.
         </p>
       </div>
 
@@ -70,7 +74,7 @@ function Description() {
         <ProjectsButton />
       </div>
 
-      <div className="flex gap-7 mt-9 text-xl">
+      <div className="flex gap-3 mt-3 text-xl">
         {socials.map(({ icon, label, href }) => (
           <a
             key={label}
