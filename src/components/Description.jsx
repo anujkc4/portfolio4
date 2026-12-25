@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import AboutButton from "./AboutButton";
+import ProjectsButton from "./ProjectButton";
 import {
   faGithub,
   faInstagram,
@@ -66,14 +67,7 @@ function Description() {
 
       <div className="flex flex-wrap gap-4 mt-2">
         <AboutButton />
-        <Link
-          to="/projects"
-          className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-linear-to-r from-[#00d2ff] to-[#3a7bd5] px-7 py-3 font-semibold text-slate-950 shadow-[0_0_20px_rgba(0,210,255,0.35)] transition duration-300 hover:shadow-[0_0_35px_rgba(0,210,255,0.7)] active:scale-95"
-        >
-          <span className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/40 transition-all duration-700 group-hover:left-[130%]" />
-          <span className="relative">Projects</span>
-          <ArrowRight className="relative size-5 transition-transform duration-300 group-hover:translate-x-1" />
-        </Link>
+        <ProjectsButton />
       </div>
 
       <div className="flex gap-7 mt-9 text-xl">
