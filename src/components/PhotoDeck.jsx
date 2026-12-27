@@ -190,10 +190,10 @@ function PhotoDeck({
             0 0 8px rgba(0, 210, 255, 0.2),
             0 0 22px rgba(0, 210, 255, 0.12),
             0 18px 40px rgba(0, 0, 0, 0.35);
-         transition:
-    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.4s ease,
-    filter 0.4s ease;
+          transition:
+          transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+          opacity 0.4s ease,
+          filter 0.4s ease;
           will-change: transform;
         }
 

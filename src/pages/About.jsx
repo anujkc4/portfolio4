@@ -8,7 +8,7 @@ function About() {
         <h1 className="text-4xl font-bold tracking-tight">
           About Me-<span className="text-[#00c2ff] font-serif">Anuj kc</span>
         </h1>
-        <div className="h-1/2 mt-6 border-2 border-white">
+        <div className="h-1/2 mt-6  ">
           <CodeDescription />
         </div>
       </div>
