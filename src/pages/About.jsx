@@ -1,5 +1,6 @@
 import React from "react";
 import CodeDescription from "../components/aboutMeTools/CodeDescription";
+import Hobbies from "../components/aboutMeTools/Hobbies";
 
 function About() {
   return (
@@ -10,7 +11,7 @@ function About() {
         </h1>
         <div className="h-1/2 mt-6 flex gap-2">
           <CodeDescription />
-          <div className="border-2 border-white ml-6 w-sm h-1/2"></div>
+          <Hobbies />
         </div>
       </div>
     </>
