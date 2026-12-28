@@ -38,7 +38,7 @@ function CodeDescription() {
   return (
     <>
       <div
-        className={`w-2xl rounded-xl border border-cyan-400 ${
+        className={`w-2xl ml-6 rounded-xl border border-cyan-400 ${
           mode == "dark"
             ? "bg-slate-900 text-white  shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_10px_30px_rgba(0,210,255,0.3)]"
             : "bg-white text-black shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_12px_30px_rgba(2,132,199,0.55)]"
